@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DK ROCK 111</title>
+<style>
+  :root { color-scheme: dark; --bg:#071426; --panel:#102744; --blue:#168bff; --cyan:#58d6ff; --text:#eef7ff; --muted:#a9c2da; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif; color:var(--text);
+    background:radial-gradient(circle at 80% 0%,#123e70 0,transparent 35%),linear-gradient(145deg,#050d19,#0b1e36 60%,#06101f); min-height:100vh; }
+  header { padding:22px 18px; border-bottom:1px solid #23466b; display:flex; justify-content:space-between; align-items:center; gap:12px; }
+  .brand { font-size:clamp(22px,5vw,30px); font-weight:900; letter-spacing:1.5px; color:white; }
+  .brand span { color:var(--cyan); }
+  .tag { color:var(--muted); font-size:12px; border:1px solid #315779; padding:7px 10px; border-radius:99px; }
+  main { width:min(920px,92%); margin:36px auto; }
+  .hero { text-align:center; padding:42px 20px; border:1px solid #24517a; border-radius:24px; background:linear-gradient(135deg,#102c4b,#0a1b30); box-shadow:0 18px 55px #0006; }
+  h1 { font-size:clamp(30px,7vw,52px); margin:0 0 10px; }
+  h1 em { color:var(--cyan); font-style:normal; }
+  p { color:var(--muted); line-height:1.65; }
+  .pill { display:inline-block; margin-top:12px; background:#123f68; color:#bceaff; padding:8px 14px; border-radius:99px; font-size:13px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px; margin-top:20px; }
+  .card { background:#0d223b; border:1px solid #23496d; border-radius:18px; padding:22px; }
+  .card h2 { margin:0 0 8px; font-size:20px; }
+  .score { font-size:32px; font-weight:800; color:var(--cyan); }
+  button { border:0; background:linear-gradient(90deg,#0878e8,#18b4e8); color:white; font-weight:750; padding:12px 18px; border-radius:12px; cursor:pointer; font-size:15px; }
+  button:focus-visible { outline:3px solid white; outline-offset:3px; }
+  .answers { display:flex; flex-wrap:wrap; gap:9px; margin-top:15px; }
+  .answers button { background:#173c61; border:1px solid #3975a6; }
+  .answers button:hover { background:#205584; }
+  #feedback { min-height:28px; margin-top:12px; color:#9fe7ff; }
+  footer { text-align:center; color:#819db8; padding:26px 12px 36px; font-size:12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">DK <span>ROCK</span> 111</div>
+  <div class="tag">PLAY • LEARN • ENJOY</div>
+</header>
+<main>
+  <section class="hero">
+    <h1>Welcome to <em>DK ROCK 111</em></h1>
+    <p>তোমার নিজের নীল-কালো গেমিং কর্নার। এখানে ছোট্ট ধাঁধা খেলো, সঠিক উত্তর দিয়ে পয়েন্ট অর্জন করো।</p>
+    <div class="pill">শুধু বিনোদন • কোনো টাকা বা বাজি নয়</div>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>তোমার পয়েন্ট</h2>
+      <div class="score" id="score">0</div>
+      <p>ধাঁধার সঠিক উত্তর দিলে পয়েন্ট বাড়বে।</p>
+    </div>
+    <div class="card">
+      <h2>আজকের ধাঁধা</h2>
+      <p id="question">কোন সংখ্যাটি পরেরটি হবে? 2, 4, 6, 8, ...</p>
+      <div class="answers">
+        <button onclick="answer(9)">9</button>
+        <button onclick="answer(10)">10</button>
+        <button onclick="answer(12)">12</button>
+      </div>
+      <div id="feedback" aria-live="polite"></div>
+    </div>
+  </section>
+</main>
+<footer>© DK ROCK 111 • একটি সাধারণ, নিরাপদ বিনোদনমূলক ডেমো</footer>
+<script>
+let score = 0, answered = false;
+function answer(value) {
+  const feedback = document.getElementById('feedback');
+  if (answered) { feedback.textContent = 'এই ধাঁধার উত্তর দেওয়া হয়েছে।'; return; }
+  answered = true;
+  if (value === 10) {
+    score += 10;
+    document.getElementById('score').textContent = score;
+    feedback.textContent = 'সঠিক উত্তর! তুমি ১০ পয়েন্ট পেয়েছ।';
+  } else {
+    feedback.textContent = 'চেষ্টা ভালো হয়েছে! সঠিক উত্তর ১০।';
+  }
+}
+</script>
+</body>
+</html>
